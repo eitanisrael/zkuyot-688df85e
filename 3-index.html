@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>זכויות אנשי קבע</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f7f5; --card:#ffffff; --text:#1c1c1e; --muted:#6b6b70; --line:#e6e4e0;
+    --c1:#0e7c7b; --c2:#b8860b; --c3:#c0392b; --c4:#6d4c90; --c5:#2471a3; --c6:#1e8449; --c7:#4a5568;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  body{background:var(--bg); color:var(--text); font-family:Heebo,system-ui,sans-serif; line-height:1.55; padding:0 16px 60px}
+  header{max-width:1080px; margin:0 auto; padding:42px 8px 10px}
+  h1{font-size:30px; font-weight:700}
+  header p{color:var(--muted); margin-top:6px; font-size:15px}
+  .controls{max-width:1080px; margin:18px auto 8px; padding:0 8px; display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+  #search{flex:1 1 240px; padding:10px 14px; border:1px solid var(--line); border-radius:10px; font-family:inherit; font-size:15px; background:#fff}
+  .chip{border:1px solid var(--line); background:#fff; border-radius:999px; padding:7px 14px; font-size:13.5px; font-family:inherit; cursor:pointer; color:var(--text)}
+  .chip .dot{display:inline-block; width:9px; height:9px; border-radius:50%; margin-left:7px; vertical-align:1px}
+  .chip.active{background:#1c1c1e; color:#fff; border-color:#1c1c1e}
+  .grid{max-width:1080px; margin:14px auto 0; display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px}
+  .card{perspective:1200px; cursor:pointer; min-height:235px}
+  .card-inner{position:relative; width:100%; height:100%; transition:transform .55s cubic-bezier(.4,.1,.2,1); transform-style:preserve-3d}
+  .card.flipped .card-inner{transform:rotateY(180deg)}
+  .face{position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; background:var(--card); border:1px solid var(--line); border-top:3px solid var(--accent); border-radius:12px; padding:16px 18px 14px; display:flex; flex-direction:column}
+  .face.front{align-items:center; justify-content:center; text-align:center; gap:10px}
+  .face.back{transform:rotateY(180deg); overflow:auto}
+  .tag{font-size:12px; color:var(--muted); display:flex; align-items:center; gap:6px}
+  .face.front .tag{justify-content:center}
+  .tag .dot{width:8px; height:8px; border-radius:50%; background:var(--accent)}
+  .card h3{font-size:19px; font-weight:700; margin:0}
+  .face.back h3{font-size:16px; margin-bottom:6px}
+  .row{font-size:13.5px; margin-top:3px}
+  .row b{font-weight:500; color:var(--muted); margin-left:6px}
+  .face.back .src{margin-top:auto; padding-top:8px; font-size:12.5px}
+  .face.back .src a{color:var(--accent); text-decoration:none}
+  .partial{border:1px dashed var(--muted); border-radius:6px; padding:2px 7px; font-size:11px; color:var(--muted); margin-right:8px}
+  footer{max-width:1080px; margin:34px auto 0; padding:14px 8px; color:var(--muted); font-size:13px; border-top:1px solid var(--line)}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>זכויות אנשי קבע</h1>
+  <p>כל הזכויות וההטבות במקום אחד. לחצו על קטגוריה לסינון, או חפשו.</p>
+</header>
+<div class="controls" id="controls">
+  <input id="search" type="search" placeholder="חיפוש זכות...">
+</div>
+<div class="grid" id="grid"></div>
+<footer>
+  המידע באתר אינפורמטיבי בלבד ואינו תחליף לפקודות ולנהלים המחייבים. לפני כל פעולה, ודאו מול משקית הת״ש ביחידה או הגורם המוסמך. כרטיסים שמסומנים ״מקור חלקי״ מבוססים על מקור שאינו נוהל רשמי מלא.
+</footer>
+<script>
+const CATS = [
+  {id:'diyur',  name:'דיור ומעבר דירה',   color:'var(--c1)'},
+  {id:'money',  name:'כסף והלוואות',      color:'var(--c2)'},
+  {id:'health', name:'בריאות וביטוח',     color:'var(--c3)'},
+  {id:'family', name:'משפחה',             color:'var(--c4)'},
+  {id:'hosting',name:'אירוח',             color:'var(--c5)'},
+  {id:'studies',name:'לימודים',           color:'var(--c6)'},
+  {id:'leave',  name:'חופשות ותנאי שירות',color:'var(--c7)'},
+];
+const IDF_KEVA='https://www.idf.il/%D7%94%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%A9%D7%9C%D7%99/%D7%A1%D7%95%D7%92%D7%99-%D7%94%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%91%D7%A6%D7%94-%D7%9C/%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%A7%D7%91%D7%A2/';
+const EK='https://www.enteringkeva.com/%D7%94%D7%97%D7%96%D7%A8%D7%99%D7%9D-%D7%95%D7%94%D7%A9%D7%AA%D7%AA%D7%A4%D7%95%D7%AA';
+const CARDS = [
+  {cat:'diyur', t:'השתתפות בשכר דירה (השכמה)', who:'משרת קבע שמקום מגוריו הקבוע רחוק מהיחידה (60 ק״מ בלי רכב צבאי, 100 ק״מ עם רכב). הדירה השכורה עד 25 ק״מ מהבסיס.', what:'החזר שכ״ד לפי תקרה אזורית וסטטוס: 100% בשנים 1-2, 75% בשנים 3-5, 50% בשנים 6-7. עד 7 שנים.', how:'טופס דיגיטלי דרך גורם הת״ש ביחידה.', src:'enteringkeva.com', url:EK},
+  {cat:'diyur', t:'הובלת דירה במימון צה״ל', who:'משרת קבע שעובר בין מקום מגורים קבוע להטבת דיור, ולהפך.', what:'משאית אחת מחברת הובלות אזרחית (יותר מ-4 ילדים: תנאים מורחבים). בדרך כלל הובלה אחת בשירות.', how:'טופס דיגיטלי דרך גורם הת״ש.', src:'enteringkeva.com', url:EK},
+  {cat:'diyur', t:'החזר הוצאות נלוות למעבר', who:'זכאי השתתפות בשכ״ד שעברו דירה.', what:'עד 1,000 ₪ על קבלות: צבע, פירוק והרכבת ארונות, אריזה, חיבור מונים, ניקיון, הדברה, מזגן ועוד. עד 90 יום מהמעבר.', how:'טופס דיגיטלי + קבלות.', src:'enteringkeva.com', url:EK},
+  {cat:'diyur', t:'הטבת דיור למפקד לוחם', who:'קצין במינוי מפקד לוחם.', what:'100% מתקרת שכ״ד ללא מגבלת זמן וגיל במהלך המינוי, והובלות בתדירות של עד 5 פעמים במינוי, שלא נספרות במניין ההובלות הרגיל.', how:'דרך גורם הת״ש ביחידה.', src:'idf.il', url:IDF_KEVA},
+  {cat:'diyur', t:'הלוואות ומשכנתאות לדיור', who:'חיילים בשירות קבע, לפי הוראות פקודה 36.0528.', what:'הלוואות ומשכנתאות בתנאים מועדפים לרכישת דירה.', how:'פנייה דרך גורמי הת״ש לענף המשכנתאות.', src:'idf.il', url:'https://www.idf.il/media/5ldnyks0/360528.pdf'},
+  {cat:'money', t:'מענקים והלוואות במצב כלכלי קשה', who:'כל משרת קבע שנתקל בקושי כלכלי.', what:'מענקים, הלוואות, תווי קנייה בחוגר, חופשה מיוחדת כלכלית, אישור עבודה.', how:'פנייה למשקית הת״ש ביחידה.', src:'idf.il', url:IDF_KEVA},
+  {cat:'money', t:'החזר נסיעות ברכב פרטי', who:'משרת קבע ללא רכב צבאי מלא.', what:'החזר לפי מחיר תחבורה ציבורית במסלול הקצר: עד 8 ימי זכאות לרמת פעילות ב׳ ומעלה, עד 19 לרמת פעילות ג׳ ומטה. בתנאים מסוימים: 125%.', how:'דרך גורם הת״ש ביחידה.', src:'enteringkeva.com', url:EK},
+  {cat:'money', t:'פיצוי על אובדן או נזק לציוד אישי', who:'משרת שציודו האישי נאבד או ניזוק עקב השירות.', what:'פיצוי כספי בגין הנזק, בהתאם לחוות דעת ועדה במשרד הביטחון.', how:'בקשת ״אובדן ציוד אישי״ דרך משקית הת״ש.', src:'idf.il', url:IDF_KEVA},
+  {cat:'money', t:'ארנק דיגיטלי וקרן סיוע', who:'משרתי קבע ובני משפחותיהם (החלטת הממשלה, נובמבר 2025).', what:'ארנק דיגיטלי אישי בשווי אלפי שקלים לאגרות, רווחה ופנאי, וקרן סיוע כלכלית ורגשית. הפרטים המדויקים מתגבשים.', how:'יפורסם על ידי צה״ל ומשרד הביטחון.', src:'tv10.co.il', url:'https://tv10.co.il/news/israel/54380/', partial:true},
+  {cat:'money', t:'פנסיה', who:'כל משרת קבע.', what:'הצטרפות לפני 2004: פנסיה תקציבית. אחרי 2004: פנסיה צוברת בהפקדות המדינה והמשרת.', how:'נרשם אוטומטית; בדיקה מול גורמי השכר.', src:'abg-group.co.il', url:'https://abg-group.co.il/military-personnel-rights/', partial:true},
+  {cat:'health', t:'ביטוח רפואי למשרת ולמשפחתו', who:'משרתי קבע ובני משפחותיהם.', what:'מענה רפואי במערכת הרפואה הצה״לית ואפשרות לביטוח משלים במסגרת השירות.', how:'דרך גורמי הרפואה והת״ש ביחידה.', src:'abg-group.co.il', url:'https://abg-group.co.il/military-personnel-rights/', partial:true},
+  {cat:'health', t:'שירותים רפואיים דיגיטליים (מדיקליק)', who:'כל המשרתים; לאנשי קבע גם ימי מחלה.', what:'הפניה רפואית, מרשם, משקפיים, מדרסים ואסמכתא תקציבית דרך האפליקציה.', how:'אפליקציית מדיקליק.', src:'idf.il', url:IDF_KEVA},
+  {cat:'family', t:'חופשה מיוחדת משפחתית', who:'משרת שבן משפחתו אושפז, חלה או נפצע.', what:'ימי חופש מיוחדים לפי סוג המקרה, מעבר לחופשה השנתית.', how:'בקשה דרך משקית הת״ש עם אישורים.', src:'idf.il', url:IDF_KEVA},
+  {cat:'family', t:'חופשה משפחתית-אבל', who:'משרת שאבד קרוב משפחה מדרגה ראשונה או שנייה.', what:'ימי חופש מיוחדים לאבל.', how:'בקשה דרך משקית הת״ש.', src:'idf.il', url:IDF_KEVA},
+  {cat:'family', t:'נופש מסובסד במלונות', who:'משרתי קבע ובני משפחותיהם.', what:'לינה במלונות במחירים מסובסדים משמעותית ממחיר השוק.', how:'הזמנה דרך אתר הנופש של צה״ל.', src:'themarker.com', url:'https://www.themarker.com/career/civil-service/2012-12-31/ty-article/0000017f-f11a-d8a1-a5ff-f19ab8330000', partial:true},
+  {cat:'studies', t:'חופשה מיוחדת לימודים', who:'כל משרת.', what:'ימי חופש לפסיכומטרי, השלמת בגרויות ולימודים, מעבר לחופשה השנתית.', how:'בקשה דרך משקית הת״ש עם אישורים מראש.', src:'idf.il', url:IDF_KEVA},
+  {cat:'studies', t:'לימודים תוך כדי שירות', who:'משרת קבע הלומד במקביל לשירות.', what:'היעדרות של עד 5 שעות שבועיות על חשבון הפעילות ללא קיזוז מימי החופשה השנתית.', how:'באישור המפקדים.', src:'idf.il', url:IDF_KEVA},
+  {cat:'studies', t:'חופשה להתמחות', who:'רופאים, פסיכולוגים קליניים ומשפטנים לקראת בחינת התמחות.', what:'21 ימי חופשה בשנה (ללא שישי-שבת).', how:'הזנת מכסה על ידי הסמכות החיילית, באישור ס׳ קרפ״ר/פצ״ר.', src:'idf.il', url:IDF_KEVA},
+  {cat:'studies', t:'התאמות אקדמיות', who:'משרתים שנאלצו להפסיק לימודים בשל שירותם (החלטת הממשלה, 2025).', what:'התאמות אקדמיות ומענק למימון השכלה גבוהה ללוחמים שאיבדו זכאות ל״ממדים ללימודים״.', how:'ייפורסם מנגנון מימוש על ידי צה״ל.', src:'tv10.co.il', url:'https://tv10.co.il/news/israel/54380/', partial:true},
+  {cat:'leave', t:'חופשה שנתית לפי ותק', who:'כל משרת קבע.', what:'שנים 1-2: 14 ימים. שנים 3-5: 20 ימים. משנה 6: 25 ימים. יתרה לא מנוצלת עוברת לסל ימי מחלה צבורה.', how:'באישור המפקד הישיר.', src:'idf.il', url:IDF_KEVA},
+  {cat:'leave', t:'חופשה מיוחדת (עד 30 ימים)', who:'כל משרת, לפי סוג המקרה.', what:'עד 30 ימי חופש נוספים: כללית, אישית, לימודים, חו״ל, משפחתית ומשפחתית-אבל.', how:'בקשה דרך משקית הת״ש, מומלץ עם מסמכים מראש.', src:'idf.il', url:IDF_KEVA},
+  {cat:'leave', t:'הקלות תנאי שירות (הת״ש)', who:'חיילים עם בעיות סוציו-אקונומיות בבית, בעיקר מצב בריאותי/נפשי של קרוב מדרגה ראשונה.', what:'ת״ש 1: ללא שיבוץ במערך הלוחם. ת״ש 2: שני לילות בית בשבוע. ת״ש 3: שלושה לילות + עד 100 ק״מ מהבית. ת״ש 4: דרך הקב״ן. ת״ש 5: לינת בית קבועה. ת״ש 7: יומיות, 7 לילות בבית ללא תורנויות.', how:'משקית הת״ש ביחידה או קצין בריאות הנפש.', src:'idf.il', url:IDF_KEVA},
+  {cat:'leave', t:'בקשת שינוי שיבוץ', who:'כל חייל.', what:'טיפול בבקשה תוך עד 30 יום, עם זכות ערעור על התשובה.', how:'מכתב אישי מנומק דרך גורמי הת״ש/שלישות.', src:'idf.il', url:IDF_KEVA},
+  {cat:'hosting', t:'החזר אירוח משפחה בתורנויות', who:'משרת קבע המארח את משפחתו הגרעינית ליד היחידה בש"ש וחגים. מפקד לוחם: עד 10 פעמים בשנה. רס"ן באוגדת בט"ש/חטיבה מרחבית או נשוי ברמת פעילות א׳ פלוס: עד 5. רווק בא׳ פלוס: עד 3, לאחר שנת ותק.', what:'החזר לינה מול קבלות, במרחב הצפון: נשוי/מפקד לוחם - עד 800 ₪ לזוג + 100 ₪ לילד. רווק - עד 400 ₪.', how:'קבלות לקצינת הת"ש או קצין המשא"ן ביחידה.', src:'מסמך שהתקבל', url:null, partial:true},
+  {cat:'diyur', t:'מענק מעבר מגורים צפונה', who:'משרת קבע ביחידות מרחב הצפון שהעתיק את מגורי משפחתו ליישוב מזכה, עם או בלי הטבת דיור.', what:'מענק חד-פעמי של 10,000 ₪.', how:'דרך משרד הת"ש ביחידה.', src:'מסמך שהתקבל', url:null, partial:true},
+  {cat:'diyur', t:'הובלות למעבר לצפון', who:'משרתי קבע המשרתים במרחב הצפון ומעתיקים מגורים לצפון, כולל רווקים.', what:'מימון שתי הובלות (הלוך וחזור), ללא תלות בהובלות קודמות ומבלי להיספר במניין ההובלות הרגיל.', how:'דרך משרד הת"ש ביחידה.', src:'מסמך שהתקבל', url:null, partial:true},
+  {cat:'diyur', t:'רכב שכור לתקופת ההתארגנות', who:'משרתי קבע (רווקים ונשואים) שאינם זכאים לרכב צבאי ועומדים בקריטריוני מעבר לצפון.', what:'רכב שכור ל-30 יום בעת מעבר הדירה + 350 ליטר דלק בכרטיסי דלק.', how:'טופס נספח ב׳ דרך משרד הת"ש לענף הפרט באכ"א.', src:'מסמך שהתקבל', url:null, partial:true},
+  {cat:'leave', t:'משרת קבע מפונה (עוטף עזה)', who:'משרת קבע שביתו פונה (0-7 ק״מ מעזה).', what:'חופשה מיוחדת עד 14 ימים ללא ניכוי מהחופשה השנתית, ואפשרות לעבודה ממחנה סמוך לבית באישור סא״ל.', how:'בקשה דרך סגל הת״ש, באישור רמ״ח משא״ן/קמש״פ.', src:'idf.il', url:'https://www.idf.il/%D7%90%D7%AA%D7%A8%D7%99-%D7%99%D7%97%D7%99%D7%93%D7%95%D7%AA/%D7%9B%D7%9C-%D7%9E%D7%94-%D7%A9%D7%A6%D7%A8%D7%99%D7%9A-%D7%9C%D7%93%D7%A2%D7%AA-%D7%91%D7%96%D7%9E%D7%9F-%D7%94%D7%9E%D7%9C%D7%97%D7%9E%D7%94/%D7%9B%D7%9C-%D7%94%D7%9B%D7%AA%D7%91%D7%95%D7%AA/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%A4%D7%A8%D7%98/', partial:true},
+];
+const grid=document.getElementById('grid');
+const controls=document.getElementById('controls');
+let activeCat=null;
+function render(){
+  const q=document.getElementById('search').value.trim();
+  grid.innerHTML='';
+  CARDS.forEach(c=>{
+    if(activeCat && c.cat!==activeCat) return;
+    const text=c.t+' '+c.who+' '+c.what+' '+c.how;
+    if(q && !text.includes(q)) return;
+    const cat=CATS.find(x=>x.id===c.cat);
+    const el=document.createElement('div');
+    el.className='card'; el.style.setProperty('--accent',cat.color);
+    el.innerHTML=`<div class="card-inner">
+      <div class="face front">
+        <div class="tag"><span class="dot"></span>${cat.name}${c.partial?'<span class="partial">מקור חלקי</span>':''}</div>
+        <h3>${c.t}</h3>
+      </div>
+      <div class="face back">
+        <h3>${c.t}</h3>
+        <div class="row"><b>למי</b>${c.who}</div>
+        <div class="row"><b>מה</b>${c.what}</div>
+        <div class="row"><b>איך</b>${c.how}</div>
+        <div class="src">${c.url?`<a href="${c.url}" target="_blank">מקור: ${c.src}</a>`:`מקור: ${c.src}`}</div>
+      </div>
+    </div>`;
+    el.addEventListener('click',ev=>{if(ev.target.closest('a'))return;el.classList.toggle('flipped');});
+    grid.appendChild(el);
+  });
+}
+CATS.forEach(c=>{
+  const b=document.createElement('button');
+  b.className='chip'; b.dataset.id=c.id;
+  b.innerHTML=`<span class="dot" style="background:${c.color}"></span>${c.name}`;
+  b.onclick=()=>{activeCat=activeCat===c.id?null:c.id;
+    document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x.dataset.id===activeCat));render();};
+  controls.appendChild(b);
+});
+document.getElementById('search').addEventListener('input',render);
+render();
+if(location.hash==='#flip-demo'){const c=grid.children[0]; if(c) c.classList.add('flipped');}
+</script>
+</body>
+</html>
