@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>הקלות תנאי שירות (ת״ש) לאנשי קבע</title>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<title>הידעת? | ת״ש לאנשי קבע</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b9a3e3'/%3E%3Ctext x='32' y='47' font-size='42' font-weight='700' text-anchor='middle' fill='%2336225f' font-family='Arial,sans-serif'%3E?%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Amatic+SC:wght@700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#f7f7f5; --card:#ffffff; --text:#1c1c1e; --muted:#6b6b70; --line:#e6e4e0;
@@ -48,13 +49,37 @@
   .mok .sub{color:var(--muted); font-size:13px; margin-top:2px}
   .mok a{color:var(--c1); text-decoration:none}
   .hidden{display:none}
+
+  :root{--bg:#faf8fe; --line:#e6dcf7; --pur:#6b4bb5}
+  header{max-width:none; margin:0 -16px; background:#e4d9f7; padding:0; border-bottom:3px solid #c8b5ee}
+  header .in{max-width:1080px; margin:0 auto; padding:26px 24px 22px}
+  h1{font-family:'Amatic SC',cursive; font-weight:700; font-size:110px; line-height:.9; color:#3b2670}
+  header p{color:#5a4690; font-size:16px; margin-top:6px}
+  .chip{border-radius:8px}
+  .chip.active{background:#6b4bb5; border-color:#6b4bb5}
+  .face{border-radius:6px; background:#fff}
+  .mok a{color:var(--pur)}
+
+
+ .grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+ .card.tile{min-height:330px}
+ .tile .face{border-radius:22px; border:none; background:#f1ebfb; border-top:none}
+ .tile .face.front{gap:12px}
+ .tile .face.back{background:#fff; border:2px solid var(--accent); overflow:auto; padding:14px 14px 10px}
+ .tile .badge{width:72px; height:72px; border-radius:50%; background:var(--accent); display:flex; align-items:center; justify-content:center}
+ .tile .badge svg{width:36px; height:36px; fill:#fff}
+ .tile h3{font-size:17px; padding:0 6px}
+ .tile .face.back h3{font-size:15px}
+ .tile .tag{color:#7a669f}
+ .row{font-size:12.5px; margin-top:6px; line-height:1.45}
+ .row b,.contact b{display:block; font-size:12px; color:var(--accent); font-weight:700}
+ .contact{margin-top:8px; font-size:12.5px} .contact a,.src a{color:var(--accent); text-decoration:none} .src{margin-top:8px; font-size:12px}
+ .card{min-height:330px}
+ .tile .face.back{min-height:0}
 </style>
 </head>
 <body>
-<header>
-  <h1>הקלות תנאי שירות (ת״ש) לאנשי קבע</h1>
-  <p>הקלות והסדרים שמקבלים דרך הת״ש: משפחה, הורות, חופשות מיוחדות ועוד. לחצו על קטגוריה לסינון, או חפשו.</p>
-</header>
+<header><div class="in"><h1>הידעת?</h1><p>ת״ש לאנשי קבע: הקלות והסדרים שמגיעים לך, בקצרה.</p></div></header>
 <div class="controls" id="controls">
   <input id="search" type="search" placeholder="חיפוש הקלה..."><a class="chip" href="#mokedim" style="text-decoration:none">מוקדי שירות</a>
 </div>
@@ -68,7 +93,7 @@
   <div class="mok"><b>מרכז המידע והליווי למשפחות הקבע (משרד הביטחון) - *5479</b><div class="sub">ייעוץ וליווי אישי ומשפחתי במעבר מגורים, בעיקר לנגב. א׳-ה׳ 8:30-15:30. <a href="https://negev.mod.gov.il/admin/Pages/%D7%9E%D7%A8%D7%9B%D7%96-%D7%94%D7%9E%D7%99%D7%93%D7%A2-%D7%95%D7%94%D7%9C%D7%99%D7%95%D7%95%D7%99-%D7%9C%D7%9E%D7%A9%D7%A4%D7%97%D7%95%D7%AA-%D7%94%D7%A7%D7%91%D7%A2.aspx" target="_blank" rel="noopener">האתר של המרכז</a></div></div>
 </section>
 <footer>
-  המידע באתר אינפורמטיבי בלבד ואינו תחליף לפקודות ולנהלים המחייבים. לפני כל פעולה, ודאו מול משקית הת״ש ביחידה או הגורם המוסמך. כרטיסים עם הערת "שימו לב" מבוססים על מקור שאינו נוהל רשמי מלא.
+  המידע באתר אינפורמטיבי בלבד ואינו תחליף לפקודות ולנהלים המחייבים. לפני כל פעולה, ודאו מול משקית הת״ש ביחידה או הגורם המוסמך.
 </footer>
 <script>
 const CATS = [
@@ -89,13 +114,13 @@ const CARDS = [
   {cat:'studies', t:'חופשה מיוחדת לימודים', who:'משרת קבע.', what:'ימי חופש לפסיכומטרי, השלמת בגרויות ולימודים, מעבר לחופשה השנתית.', how:'בקשה דרך משקית הת״ש עם אישורים מראש.', src:'idf.il', url:IDF_KEVA, contact:{txt:'משקית/קצינת הת״ש ביחידה'}},
   {cat:'leave', t:'חופשה מיוחדת (עד 30 ימים)', who:'משרת קבע, לפי סוג המקרה.', what:'עד 30 ימי חופש נוספים: כללית, אישית, לימודים, חו״ל, משפחתית ומשפחתית-אבל.', how:'בקשה דרך משקית הת״ש, מומלץ עם מסמכים מראש.', src:'idf.il', url:IDF_KEVA, contact:{txt:'משקית/קצינת הת״ש ביחידה'}},
   {cat:'leave', t:'משרת קבע מפונה (עוטף עזה)', who:'משרת קבע שביתו פונה (0-7 ק״מ מעזה).', what:'בקשה לחופשה מיוחדת עד 14 ימים (כולל שישי-שבת), בלי חובה לנצל קודם חופשה שנתית. אפשר גם עבודה ממחנה סמוך לבית באישור סא״ל. לפי מדיניות פרט מ-15.10.23 (תקופת מלחמה): ייתכן שאינה בתוקף היום.', how:'בקשה דרך סגל הת״ש, באישור רמ״ח משא״ן/קמש״פ.', src:'מדיניות פרט צה״ל (idf.il, 15.10.23)', url:'https://www.idf.il/%D7%90%D7%AA%D7%A8%D7%99-%D7%99%D7%97%D7%99%D7%93%D7%95%D7%AA/%D7%9B%D7%9C-%D7%9E%D7%94-%D7%A9%D7%A6%D7%A8%D7%99%D7%9A-%D7%9C%D7%93%D7%A2%D7%AA-%D7%91%D7%96%D7%9E%D7%9F-%D7%94%D7%9E%D7%9C%D7%97%D7%9E%D7%94/%D7%9B%D7%9C-%D7%94%D7%9B%D7%AA%D7%91%D7%95%D7%AA/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%A4%D7%A8%D7%98/', partial:true, contact:{txt:'משקית/קצינת הת״ש ביחידה'}},
-  {cat:'family', t:'הריון: הקלות בשירות', who:'חיילת בהריון בשירות קבע.', what:'שחרור מחומרים מסוכנים, ממטווחים ומפעילות גופנית מאומצת. משבוע 20: עבודה משרדית בלבד ועד 9.5 שעות ביממה. קיצור שעות פעילות באישור רופא תעסוקתי (על חשבון ימי מחלה). לבוש אזרחי.', how:'להודיע למפקד עד שבוע 23 להריון. קצין הרפואה והרופא התעסוקתי מאשרים.', src:'פ״מ 36.0406, נוסח ינואר 2026 (idf.il)', note:'שימו לב: הנוסח של ינואר 2026 מופיע באתר צה״ל כטיוטה לסבב חתימות, וייתכן שטרם נחתם. הנוסח הקודם קצר יותר (12 שבועות לידה). בדקו מול משקית הת״ש.', url:'https://www.idf.il/media/rxhbfscc/%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA-%D7%91%D7%94%D7%A8%D7%99%D7%95%D7%9F-%D7%94%D7%95%D7%A8%D7%95%D7%AA-%D7%95%D7%91%D7%98%D7%99%D7%A4%D7%95%D7%9C%D7%99-%D7%A4%D7%95%D7%A8%D7%99%D7%95%D7%AA.pdf', contact:{txt:'קצין/ת הרפואה ביחידה; משקית הת״ש'}, partial:true},
-  {cat:'family', t:'שמירת הריון', who:'חיילת בשירות קבע (הפקודה חלה גם על חיילות חובה) בהריון שנדרשת להיעדר לפחות 30 ימים רצופים.', what:'היעדרות בשכר, בלי ניכוי ממכסת ימי המחלה, ונחשבת שירות תקין.', how:'אישור ענף בריאות תעסוקתית (אפשר גם בדיעבד).', src:'פ״מ 36.0406, נוסח ינואר 2026 (idf.il)', note:'שימו לב: הנוסח של ינואר 2026 מופיע באתר צה״ל כטיוטה לסבב חתימות, וייתכן שטרם נחתם. הנוסח הקודם קצר יותר (12 שבועות לידה). בדקו מול משקית הת״ש.', url:'https://www.idf.il/media/rxhbfscc/%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA-%D7%91%D7%94%D7%A8%D7%99%D7%95%D7%9F-%D7%94%D7%95%D7%A8%D7%95%D7%AA-%D7%95%D7%91%D7%98%D7%99%D7%A4%D7%95%D7%9C%D7%99-%D7%A4%D7%95%D7%A8%D7%99%D7%95%D7%AA.pdf', contact:{txt:'קצין/ת הרפואה ביחידה; משקית הת״ש'}, partial:true},
-  {cat:'family', t:'תקופת לידה והורות', who:'חיילת בשירות קבע (הפקודה חלה גם על חובה) שילדה, כולל אימוץ, פונדקאות ואומנה.', what:'26 שבועות (אפשר עד 7 מהם לפני הלידה). חליף דמי לידה ב-15 השבועות הראשונים. תאומים: עוד 3 שבועות בתשלום לכל ילד נוסף. בקבע: גם חל״ת עד שנה מהלידה. מענק לידה מהביטוח הלאומי.', how:'הודעה למפקד ולמשקית הת״ש; חופשת הלידה במערכת השכר.', src:'פ״מ 36.0406, נוסח ינואר 2026 (idf.il)', note:'שימו לב: הנוסח של ינואר 2026 מופיע באתר צה״ל כטיוטה לסבב חתימות, וייתכן שטרם נחתם. הנוסח הקודם קצר יותר (12 שבועות לידה). בדקו מול משקית הת״ש.', url:'https://www.idf.il/media/rxhbfscc/%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA-%D7%91%D7%94%D7%A8%D7%99%D7%95%D7%9F-%D7%94%D7%95%D7%A8%D7%95%D7%AA-%D7%95%D7%91%D7%98%D7%99%D7%A4%D7%95%D7%9C%D7%99-%D7%A4%D7%95%D7%A8%D7%99%D7%95%D7%AA.pdf', contact:{txt:'משקית הת״ש ביחידה; מוקד מופ״ת: 1111 שלוחה 2', url:'https://www.idf.il/%D7%90%D7%AA%D7%A8%D7%99-%D7%99%D7%97%D7%99%D7%93%D7%95%D7%AA/%D7%90%D7%92%D7%A3-%D7%9B%D7%95%D7%97-%D7%94%D7%90%D7%93%D7%9D/%D7%9B%D7%9C-%D7%94%D7%9B%D7%AA%D7%91%D7%95%D7%AA/2018/%D7%90%D7%99%D7%97%D7%95%D7%93-%D7%9E%D7%95%D7%A7%D7%93%D7%99%D7%9D-%D7%9E%D7%95%D7%A4%D7%AA/'}, partial:true},
-  {cat:'family', t:'לידה של בת זוג (חייל קבע)', who:'חייל בשירות קבע שבת זוגו בהריון או ילדה.', what:'7 ימים בשנה לבדיקות והריון/לידה של בת הזוג, על חשבון ימי המחלה. אפשר לקחת חלק מתקופת הלידה והורות במקום בת הזוג, אחרי 6 שבועות, אם היא מוותרת על חלק מהתקופה בכתב.', how:'להודיע למפקד לפחות 30 יום לפני מועד הלידה המשוער.', src:'פ״מ 36.0406, נוסח ינואר 2026 (idf.il)', note:'שימו לב: הנוסח של ינואר 2026 מופיע באתר צה״ל כטיוטה לסבב חתימות, וייתכן שטרם נחתם. הנוסח הקודם קצר יותר (12 שבועות לידה). בדקו מול משקית הת״ש.', url:'https://www.idf.il/media/rxhbfscc/%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA-%D7%91%D7%94%D7%A8%D7%99%D7%95%D7%9F-%D7%94%D7%95%D7%A8%D7%95%D7%AA-%D7%95%D7%91%D7%98%D7%99%D7%A4%D7%95%D7%9C%D7%99-%D7%A4%D7%95%D7%A8%D7%99%D7%95%D7%AA.pdf', contact:{txt:'קצין/ת המשא״ן ביחידה; משקית הת״ש'}, partial:true},
-  {cat:'family', t:'טיפולי פוריות', who:'משרתי קבע, נשים וגברים.', what:'היעדרות על חשבון ימי המחלה: לחיילת עד 18 ימים בכל סבב טיפול ועד 4 סבבים בשנה; לחייל עד 12 ימים בשנה. רופא צבאי יכול להמליץ על הקלות בשעות הפעילות.', how:'להציג אישור לקצין המשא״ן שההיעדרות היא לטיפולי פוריות.', src:'פ״מ 36.0406, נוסח ינואר 2026 (idf.il)', note:'שימו לב: הנוסח של ינואר 2026 מופיע באתר צה״ל כטיוטה לסבב חתימות, וייתכן שטרם נחתם. הנוסח הקודם קצר יותר (12 שבועות לידה). בדקו מול משקית הת״ש.', url:'https://www.idf.il/media/rxhbfscc/%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA-%D7%91%D7%94%D7%A8%D7%99%D7%95%D7%9F-%D7%94%D7%95%D7%A8%D7%95%D7%AA-%D7%95%D7%91%D7%98%D7%99%D7%A4%D7%95%D7%9C%D7%99-%D7%A4%D7%95%D7%A8%D7%99%D7%95%D7%AA.pdf', contact:{txt:'קצין/ת המשא״ן ביחידה; קצין/ת הרפואה'}, partial:true},
-  {cat:'family', t:'אימוץ ופונדקאות', who:'חיילים וחיילות בשירות קבע (וגם חובה) שמאמצים או הורים מיועדים בפונדקאות.', what:'אימוץ בין-ארצי: עד 45 ימי חופשה לכל הליך. הורה מאמץ ומיועד זכאים לתקופת לידה והורות. עד 7 ימים בשנה לבדיקות של אם נושאת, על חשבון ימי מחלה.', how:'עמותה מוכרת צריכה לאשר כל נסיעה לחו״ל; להודיע למפקד שבוע מראש.', src:'פ״מ 36.0406, נוסח ינואר 2026 (idf.il)', note:'שימו לב: הנוסח של ינואר 2026 מופיע באתר צה״ל כטיוטה לסבב חתימות, וייתכן שטרם נחתם. הנוסח הקודם קצר יותר (12 שבועות לידה). בדקו מול משקית הת״ש.', url:'https://www.idf.il/media/rxhbfscc/%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA-%D7%91%D7%94%D7%A8%D7%99%D7%95%D7%9F-%D7%94%D7%95%D7%A8%D7%95%D7%AA-%D7%95%D7%91%D7%98%D7%99%D7%A4%D7%95%D7%9C%D7%99-%D7%A4%D7%95%D7%A8%D7%99%D7%95%D7%AA.pdf', contact:{txt:'משקית הת״ש ביחידה'}, partial:true},
-  {cat:'family', t:'שעות פעילות להורים', who:'חייל או חיילת בשירות קבע (וגם חובה), הורים לילד עד גיל 13 (או לילד עם מוגבלות עד 21), במיוחד ברמת פעילות ב׳ ומטה.', what:'שעות פעילות מקוצרות לפי גיל הילד, פטור מפעילות מחוץ לשעות הפעילות כשבן/בת הזוג ברמת פעילות א׳ ומעלה, והורה עצמאי לילד עד 12 פטור מלינה ביחידה. אל״ם ומעלה יכול להשהות לצורך מבצעי.', how:'בקשה למפקד לפי נספח ג׳ לפקודה. התנאים המדויקים תלויים בגיל הילד ובמצב בן/בת הזוג.', src:'פ״מ 36.0406, נוסח ינואר 2026 (idf.il)', note:'שימו לב: הנוסח של ינואר 2026 מופיע באתר צה״ל כטיוטה לסבב חתימות, וייתכן שטרם נחתם. הנוסח הקודם קצר יותר (12 שבועות לידה). בדקו מול משקית הת״ש.', url:'https://www.idf.il/media/rxhbfscc/%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA-%D7%91%D7%94%D7%A8%D7%99%D7%95%D7%9F-%D7%94%D7%95%D7%A8%D7%95%D7%AA-%D7%95%D7%91%D7%98%D7%99%D7%A4%D7%95%D7%9C%D7%99-%D7%A4%D7%95%D7%A8%D7%99%D7%95%D7%AA.pdf', contact:{txt:'המפקד הישיר; משקית הת״ש'}, partial:true},
+  {cat:'family', t:'הריון: הקלות בשירות', who:'חיילת בהריון בשירות קבע.', what:'שחרור מחומרים מסוכנים, ממטווחים ומפעילות גופנית מאומצת. משבוע 20: עבודה משרדית בלבד ועד 9.5 שעות ביממה. קיצור שעות פעילות באישור רופא תעסוקתי (על חשבון ימי מחלה). לבוש אזרחי.', how:'להודיע למפקד עד שבוע 23 להריון. קצין הרפואה והרופא התעסוקתי מאשרים.', src:'פ״מ 36.0406, נוסח ינואר 2026 (idf.il)', url:'https://www.idf.il/media/rxhbfscc/%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA-%D7%91%D7%94%D7%A8%D7%99%D7%95%D7%9F-%D7%94%D7%95%D7%A8%D7%95%D7%AA-%D7%95%D7%91%D7%98%D7%99%D7%A4%D7%95%D7%9C%D7%99-%D7%A4%D7%95%D7%A8%D7%99%D7%95%D7%AA.pdf', contact:{txt:'קצין/ת הרפואה ביחידה; משקית הת״ש'}, partial:true},
+  {cat:'family', t:'שמירת הריון', who:'חיילת בשירות קבע (הפקודה חלה גם על חיילות חובה) בהריון שנדרשת להיעדר לפחות 30 ימים רצופים.', what:'היעדרות בשכר, בלי ניכוי ממכסת ימי המחלה, ונחשבת שירות תקין.', how:'אישור ענף בריאות תעסוקתית (אפשר גם בדיעבד).', src:'פ״מ 36.0406, נוסח ינואר 2026 (idf.il)', url:'https://www.idf.il/media/rxhbfscc/%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA-%D7%91%D7%94%D7%A8%D7%99%D7%95%D7%9F-%D7%94%D7%95%D7%A8%D7%95%D7%AA-%D7%95%D7%91%D7%98%D7%99%D7%A4%D7%95%D7%9C%D7%99-%D7%A4%D7%95%D7%A8%D7%99%D7%95%D7%AA.pdf', contact:{txt:'קצין/ת הרפואה ביחידה; משקית הת״ש'}, partial:true},
+  {cat:'family', t:'תקופת לידה והורות', who:'חיילת בשירות קבע (הפקודה חלה גם על חובה) שילדה, כולל אימוץ, פונדקאות ואומנה.', what:'26 שבועות (אפשר עד 7 מהם לפני הלידה). חליף דמי לידה ב-15 השבועות הראשונים. תאומים: עוד 3 שבועות בתשלום לכל ילד נוסף. בקבע: גם חל״ת עד שנה מהלידה. מענק לידה מהביטוח הלאומי.', how:'הודעה למפקד ולמשקית הת״ש; חופשת הלידה במערכת השכר.', src:'פ״מ 36.0406, נוסח ינואר 2026 (idf.il)', url:'https://www.idf.il/media/rxhbfscc/%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA-%D7%91%D7%94%D7%A8%D7%99%D7%95%D7%9F-%D7%94%D7%95%D7%A8%D7%95%D7%AA-%D7%95%D7%91%D7%98%D7%99%D7%A4%D7%95%D7%9C%D7%99-%D7%A4%D7%95%D7%A8%D7%99%D7%95%D7%AA.pdf', contact:{txt:'משקית הת״ש ביחידה; מוקד מופ״ת: 1111 שלוחה 2', url:'https://www.idf.il/%D7%90%D7%AA%D7%A8%D7%99-%D7%99%D7%97%D7%99%D7%93%D7%95%D7%AA/%D7%90%D7%92%D7%A3-%D7%9B%D7%95%D7%97-%D7%94%D7%90%D7%93%D7%9D/%D7%9B%D7%9C-%D7%94%D7%9B%D7%AA%D7%91%D7%95%D7%AA/2018/%D7%90%D7%99%D7%97%D7%95%D7%93-%D7%9E%D7%95%D7%A7%D7%93%D7%99%D7%9D-%D7%9E%D7%95%D7%A4%D7%AA/'}, partial:true},
+  {cat:'family', t:'לידה של בת זוג (חייל קבע)', who:'חייל בשירות קבע שבת זוגו בהריון או ילדה.', what:'7 ימים בשנה לבדיקות והריון/לידה של בת הזוג, על חשבון ימי המחלה. אפשר לקחת חלק מתקופת הלידה והורות במקום בת הזוג, אחרי 6 שבועות, אם היא מוותרת על חלק מהתקופה בכתב.', how:'להודיע למפקד לפחות 30 יום לפני מועד הלידה המשוער.', src:'פ״מ 36.0406, נוסח ינואר 2026 (idf.il)', url:'https://www.idf.il/media/rxhbfscc/%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA-%D7%91%D7%94%D7%A8%D7%99%D7%95%D7%9F-%D7%94%D7%95%D7%A8%D7%95%D7%AA-%D7%95%D7%91%D7%98%D7%99%D7%A4%D7%95%D7%9C%D7%99-%D7%A4%D7%95%D7%A8%D7%99%D7%95%D7%AA.pdf', contact:{txt:'קצין/ת המשא״ן ביחידה; משקית הת״ש'}, partial:true},
+  {cat:'family', t:'טיפולי פוריות', who:'משרתי קבע, נשים וגברים.', what:'היעדרות על חשבון ימי המחלה: לחיילת עד 18 ימים בכל סבב טיפול ועד 4 סבבים בשנה; לחייל עד 12 ימים בשנה. רופא צבאי יכול להמליץ על הקלות בשעות הפעילות.', how:'להציג אישור לקצין המשא״ן שההיעדרות היא לטיפולי פוריות.', src:'פ״מ 36.0406, נוסח ינואר 2026 (idf.il)', url:'https://www.idf.il/media/rxhbfscc/%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA-%D7%91%D7%94%D7%A8%D7%99%D7%95%D7%9F-%D7%94%D7%95%D7%A8%D7%95%D7%AA-%D7%95%D7%91%D7%98%D7%99%D7%A4%D7%95%D7%9C%D7%99-%D7%A4%D7%95%D7%A8%D7%99%D7%95%D7%AA.pdf', contact:{txt:'קצין/ת המשא״ן ביחידה; קצין/ת הרפואה'}, partial:true},
+  {cat:'family', t:'אימוץ ופונדקאות', who:'חיילים וחיילות בשירות קבע (וגם חובה) שמאמצים או הורים מיועדים בפונדקאות.', what:'אימוץ בין-ארצי: עד 45 ימי חופשה לכל הליך. הורה מאמץ ומיועד זכאים לתקופת לידה והורות. עד 7 ימים בשנה לבדיקות של אם נושאת, על חשבון ימי מחלה.', how:'עמותה מוכרת צריכה לאשר כל נסיעה לחו״ל; להודיע למפקד שבוע מראש.', src:'פ״מ 36.0406, נוסח ינואר 2026 (idf.il)', url:'https://www.idf.il/media/rxhbfscc/%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA-%D7%91%D7%94%D7%A8%D7%99%D7%95%D7%9F-%D7%94%D7%95%D7%A8%D7%95%D7%AA-%D7%95%D7%91%D7%98%D7%99%D7%A4%D7%95%D7%9C%D7%99-%D7%A4%D7%95%D7%A8%D7%99%D7%95%D7%AA.pdf', contact:{txt:'משקית הת״ש ביחידה'}, partial:true},
+  {cat:'family', t:'שעות פעילות להורים', who:'חייל או חיילת בשירות קבע (וגם חובה), הורים לילד עד גיל 13 (או לילד עם מוגבלות עד 21), במיוחד ברמת פעילות ב׳ ומטה.', what:'שעות פעילות מקוצרות לפי גיל הילד, פטור מפעילות מחוץ לשעות הפעילות כשבן/בת הזוג ברמת פעילות א׳ ומעלה, והורה עצמאי לילד עד 12 פטור מלינה ביחידה. אל״ם ומעלה יכול להשהות לצורך מבצעי.', how:'בקשה למפקד לפי נספח ג׳ לפקודה. התנאים המדויקים תלויים בגיל הילד ובמצב בן/בת הזוג.', src:'פ״מ 36.0406, נוסח ינואר 2026 (idf.il)', url:'https://www.idf.il/media/rxhbfscc/%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA-%D7%91%D7%94%D7%A8%D7%99%D7%95%D7%9F-%D7%94%D7%95%D7%A8%D7%95%D7%AA-%D7%95%D7%91%D7%98%D7%99%D7%A4%D7%95%D7%9C%D7%99-%D7%A4%D7%95%D7%A8%D7%99%D7%95%D7%AA.pdf', contact:{txt:'המפקד הישיר; משקית הת״ש'}, partial:true},
   {cat:'family', t:'שני בני זוג משרתי קבע', who:'משרת/ת קבע שבן/בת זוגו בקבע (נשואים או ידועים בציבור ורשומים כך בצה״ל).', what:'פטור מתורנויות: למי שברמת פעילות ב׳ ומטה כשבן/בת הזוג ברמת א׳ ומעלה והילד עד 13. החזר בייביסיטר (ילד עד 12, ורק אם אחד מהם ברמת ב׳ ומעלה): תקרה ב-2025 של 1,000 ₪ לרבעון (עד 2 ילדים) או 1,500 ₪ לרבעון (3 ילדים ומעלה), ולא יותר מ-1,500 ₪ בחודש. טיפול רגשי לילדים (רמת ג׳ ומעלה). ההחזרים רק בתקופה שקרן הסיוע פועלת. מכתב מדיניות מ-14.7.2025; ההחזרים נקבעו ל-2025.', how:'הבקשות מקוונות, עד 3 חודשים מיום ההוצאה. פטור מתורנויות ומחלת ילד דרך קצין המשא״ן ומדור ת״ש קבע במופת.', src:'מכתב מדיניות אכ״א, יולי 2025 (idf.il)', url:'https://www.idf.il/media/mqrh4w5w/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%A9%D7%A0%D7%99-%D7%91%D7%A0%D7%99-%D7%96%D7%95%D7%92-%D7%9E%D7%A9%D7%A8%D7%AA%D7%99%D7%9D-%D7%91%D7%A7%D7%91%D7%A2.pdf', contact:{txt:'קצין/ת המשא״ן; מדור ת״ש קבע במופת (מוקד מופ״ת, 1111 שלוחה 2)', url:'https://www.idf.il/%D7%90%D7%AA%D7%A8%D7%99-%D7%99%D7%97%D7%99%D7%93%D7%95%D7%AA/%D7%90%D7%92%D7%A3-%D7%9B%D7%95%D7%97-%D7%94%D7%90%D7%93%D7%9D/%D7%9B%D7%9C-%D7%94%D7%9B%D7%AA%D7%91%D7%95%D7%AA/2018/%D7%90%D7%99%D7%97%D7%95%D7%93-%D7%9E%D7%95%D7%A7%D7%93%D7%99%D7%9D-%D7%9E%D7%95%D7%A4%D7%AA/'}, partial:true},
   {cat:'family', t:'ימי מחלת ילד', who:'משרת קבע שילדו חולה.', what:'8, 10 או 12 ימים בשנה, לפי מספר הילדים. בשני בני זוג בקבע אפשר להעביר את המכסה בין בני הזוג.', how:'דרך קצין המשא״ן ביחידה. הפירוט בפ״מ 36.0413 (לא נקרא במלואו).', src:'מכתב מדיניות אכ״א, יולי 2025 (idf.il)', url:'https://www.idf.il/media/mqrh4w5w/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%A9%D7%A0%D7%99-%D7%91%D7%A0%D7%99-%D7%96%D7%95%D7%92-%D7%9E%D7%A9%D7%A8%D7%AA%D7%99%D7%9D-%D7%91%D7%A7%D7%91%D7%A2.pdf', contact:{txt:'קצין/ת המשא״ן ביחידה'}, partial:true},
   {cat:'family', t:'בן משפחה מטפל', who:'משרת קבע המטפל בבן משפחה (בן/בת זוג, הורה) לפי מדיניות ת״ש 120 מיוני 2022. לא נבדק אם עודכנה מאז.', what:'עד 24 ימי מחלה לטיפול בבן משפחה (נשארים לפחות 6 לשימוש אישי). היעדרות עד 10 ימים בשנה כשנמצאים 5 שעות ביחידה. עבודה ממחנה קרוב לבית. הלוואה תקציבית ללא אישורים, שלא נספרת במניין ההלוואות.', how:'הצהרה על ניצול הימים לטובת בן משפחה; הלוואה בסמכות מופת.', src:'מדיניות ת״ש 120 (יוני 2022, idf.il)', url:'https://www.idf.il/media/vetkhiku/%D7%AA%D7%A9-120-%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%91%D7%9F-%D7%9E%D7%A9%D7%A4%D7%97%D7%94-%D7%9E%D7%98%D7%A4%D7%9C-1.pdf', contact:{txt:'משקית הת״ש; מדור ת״ש חובה וקבע במופת (מוקד מופ״ת, 1111 שלוחה 2)', url:'https://www.idf.il/%D7%90%D7%AA%D7%A8%D7%99-%D7%99%D7%97%D7%99%D7%93%D7%95%D7%AA/%D7%90%D7%92%D7%A3-%D7%9B%D7%95%D7%97-%D7%94%D7%90%D7%93%D7%9D/%D7%9B%D7%9C-%D7%94%D7%9B%D7%AA%D7%91%D7%95%D7%AA/2018/%D7%90%D7%99%D7%97%D7%95%D7%93-%D7%9E%D7%95%D7%A7%D7%93%D7%99%D7%9D-%D7%9E%D7%95%D7%A4%D7%AA/'}, partial:true},
@@ -104,32 +129,24 @@ const CARDS = [
 const grid=document.getElementById('grid');
 const controls=document.getElementById('controls');
 let activeCat=null;
+const ICON={
+ family:'<svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9.5" r="2.3"/><path d="M2.5 20c0-3.6 2.5-6 5.5-6s5.5 2.4 5.5 6zM14 20c.2-2.6 1.8-4.4 4-4.4s3.6 1.7 3.6 4.4z"/></svg>',
+ money:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><text x="12" y="16.8" font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--accent)" font-family="Heebo,sans-serif">₪</text></svg>',
+ health:'<svg viewBox="0 0 24 24"><path d="M9.5 3h5v6.5H21v5h-6.5V21h-5v-6.5H3v-5h6.5z"/></svg>',
+ studies:'<svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.3 6-1.3 9 .5v14c-3-1.8-6-1.8-9-.5zM21 5.5c-3-1.3-6-1.3-9 .5v14c3-1.8 6-1.8 9-.5z"/></svg>',
+ leave:'<svg viewBox="0 0 24 24"><path d="M4 6h16v15H4z"/><path d="M4 6h16v4H4z" fill="#000" fill-opacity=".25"/><rect x="7" y="2.5" width="2.4" height="5" rx="1"/><rect x="14.6" y="2.5" width="2.4" height="5" rx="1"/></svg>',
+ diyur:'<svg viewBox="0 0 24 24"><path d="M12 3l9 8h-2.5v9h-13v-9H3z"/></svg>',
+ hosting:'<svg viewBox="0 0 24 24"><path d="M12 3l9 8h-2.5v9h-13v-9H3z"/></svg>'};
+const DET=c=>`<div class="row"><b>למי</b>${c.who}</div><div class="row"><b>מה</b>${c.what}</div><div class="row"><b>איך</b>${c.how}</div>${c.contact?`<div class="contact"><b>למי פונים</b> ${c.contact.txt}${c.contact.url?` <a href="${c.contact.url}" target="_blank" rel="noopener">(פרטים)</a>`:''}</div>`:''}${c.url?`<div class="src"><a href="${c.url}" target="_blank">מקור: ${c.src}</a></div>`:''}`;
+function match(c,q){const t=c.t+' '+c.who+' '+c.what+' '+c.how+' '+(c.contact?c.contact.txt:'');return !q||t.includes(q)}
 function render(){
-  const q=document.getElementById('search').value.trim();
-  grid.innerHTML='';
+  const q=document.getElementById('search').value.trim(); grid.innerHTML='';
   CARDS.forEach(c=>{
-    if(activeCat && c.cat!==activeCat) return;
-    const text=c.t+' '+c.who+' '+c.what+' '+c.how+' '+(c.contact?c.contact.txt:'');
-    if(q && !text.includes(q)) return;
+    if(activeCat && c.cat!==activeCat) return; if(!match(c,q)) return;
     const cat=CATS.find(x=>x.id===c.cat);
-    const el=document.createElement('div');
-    el.className='card'; el.style.setProperty('--accent',cat.color);
-    el.innerHTML=`<div class="card-inner">
-      <div class="face front">
-        <div class="tag"><span class="dot"></span>${cat.name}</div>
-        <h3>${c.t}</h3>
-      </div>
-      <div class="face back">
-        <h3>${c.t}</h3>
-        <div class="row"><b>למי</b>${c.who}</div>
-        <div class="row"><b>מה</b>${c.what}</div>
-        <div class="row"><b>איך</b>${c.how}</div>
-        ${c.contact?`<div class="contact"><b>למי פונים</b> ${c.contact.txt}${c.contact.url?` <a href="${c.contact.url}" target="_blank" rel="noopener">(פרטים)</a>`:""}</div>`:""}
-        ${c.note?`<div class="note">${c.note}</div>`:(c.partial?`<div class="note">שימו לב: המידע מבוסס על מקור שאינו נוהל רשמי מלא. בדקו מול משקית הת״ש ביחידה או מופ״ת.</div>`:'')}
-        ${c.url?`<div class="src"><a href="${c.url}" target="_blank">מקור: ${c.src}</a></div>`:''}
-      </div>
-    </div>`;
-    el.addEventListener('click',ev=>{if(ev.target.closest('a'))return;el.classList.toggle('flipped');});
+    const el=document.createElement('div'); el.className='card tile'; el.style.setProperty('--accent',cat.color);
+    el.innerHTML=`<div class="card-inner"><div class="face front"><span class="badge">${ICON[c.cat]||''}</span><h3>${c.t}</h3><div class="tag" style="margin-top:2px">${cat.name}</div></div><div class="face back"><h3>${c.t}</h3>${DET(c)}</div></div>`;
+    el.addEventListener('click',ev=>{if(ev.target.closest('a'))return;const f=el.classList.toggle('flipped');el.style.minHeight=f?Math.max(330,el.querySelector('.back').scrollHeight+4)+'px':'';});
     grid.appendChild(el);
   });
 }
