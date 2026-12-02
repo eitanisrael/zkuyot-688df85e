@@ -49,7 +49,7 @@
   .mok .sub{color:var(--muted); font-size:13px; margin-top:2px}
   .mok a{color:var(--c1); text-decoration:none}
   .hidden{display:none}
-  @media(max-width:700px){.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}#search{grid-column:1/-1;flex:none}.chip{width:100%;text-align:center;padding:10px 8px;white-space:nowrap}}.chip{border-inline-start:5px solid var(--k);border-radius:8px}.chip.active{background:#efe8fb !important;border-color:var(--line) !important;border-inline-start:5px solid var(--k) !important;color:#3b2670 !important;font-weight:600}.brand{display:flex;align-items:center;gap:18px}.logo{height:92px;width:auto;flex:none}@media(max-width:700px){.logo{height:52px}.brand{gap:12px}}
+  @media(max-width:700px){.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}#search{grid-column:1/-1;flex:none}.chip{width:100%;text-align:center;padding:10px 8px;white-space:nowrap}}.chip{border-inline-start:5px solid var(--k);border-radius:8px}.chip.active{background:#efe8fb !important;border-color:var(--line) !important;border-inline-start:5px solid var(--k) !important;color:#3b2670 !important;font-weight:600}.playwrap{max-width:1080px;margin:10px auto 0;padding:0 8px}.playbtn{width:100%;padding:12px;border:0;border-radius:8px;background:#6b4bb5;color:#fff;font:700 16px Heebo,sans-serif;cursor:pointer}#gamefr{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:30;background:#faf8fe;display:none}.brand{display:flex;align-items:center;gap:18px}.logo{height:92px;width:auto;flex:none}@media(max-width:700px){.logo{height:52px}.brand{gap:12px}}
 
   :root{--bg:#faf8fe; --line:#e6dcf7; --pur:#6b4bb5}
   header{max-width:none; margin:0 -16px; background:#e4d9f7; padding:0; border-bottom:3px solid #c8b5ee}
@@ -94,6 +94,7 @@ header{border-bottom:0 !important} .cordw{height:42px; margin-top:-1px; backgrou
 <div class="controls" id="controls">
   <input id="search" type="search" placeholder="חיפוש הקלה...">
 </div>
+<div class="playwrap"><button class="playbtn" id="playbtn">אמת או שקר? בדוק את עצמך</button></div>
 <div class="grid" id="grid"></div>
 <section id="mokedim">
   <h2>מוקדי שירות</h2>
@@ -185,6 +186,113 @@ CATS.filter(k=>CARDS.some(x=>x.cat===k.id)).forEach(c=>{
 document.getElementById('search').addEventListener('input',render);
 render();
 if(location.hash==='#flip-demo'){const c=grid.children[0]; if(c) c.classList.add('flipped');}
+</script>
+<script type="text/html" id="gamesrc"><!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אמת או שקר</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Amatic+SC:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#faf8fe;color:#1c1c1e;font-family:Heebo,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+header{background:#e4d9f7;border-bottom:3px solid #c8b5ee;padding:16px 20px;display:flex;align-items:center;justify-content:space-between}
+header h1{font-family:'Amatic SC',cursive;font-size:44px;line-height:1;color:#3b2670}
+header a{color:#6b4bb5;font-size:14px;text-decoration:none}
+.prog{display:flex;gap:5px;padding:16px 20px 0}
+.prog i{flex:1;height:4px;border-radius:2px;background:#e4d9f7}.prog i.on{background:#6b4bb5}
+.stage{flex:1;position:relative;padding:22px 20px 8px;display:flex;flex-direction:column;align-items:center}
+.hint{display:flex;justify-content:space-between;width:100%;font-size:13px;color:#6a5a96;margin-bottom:12px}
+.deck{position:relative;width:100%;height:290px}
+.card{position:absolute;inset:0;background:#efe8fb;border-radius:22px;padding:28px 24px;display:flex;flex-direction:column;justify-content:center;touch-action:pan-y;user-select:none;transition:transform .25s}
+.card.back1{transform:scale(.95) translateY(14px);background:#e4d9f7;z-index:0}
+.card.top{z-index:2;cursor:grab}
+.card .n{font-size:13px;color:#6a5a96;margin-bottom:14px}
+.card p{font-size:23px;font-weight:700;line-height:1.4;color:#2a1c52}
+.stamp{position:absolute;top:18px;font-weight:700;font-size:18px;padding:3px 12px;border-radius:8px;border:2px solid;opacity:0}
+.stamp.t{left:18px;color:#1e8449;border-color:#1e8449}.stamp.m{right:18px;color:#b03a2e;border-color:#b03a2e}
+.btns{display:flex;gap:12px;width:100%;margin-top:22px}
+.btns button{flex:1;padding:15px;border-radius:12px;border:1px solid #d9cbf2;background:#fff;font:700 17px Heebo;color:#3b2670;cursor:pointer}
+.btns button.t{border-inline-end:5px solid #1e8449}.btns button.m{border-inline-end:5px solid #b03a2e}
+.res{width:100%;display:none;flex-direction:column;gap:16px;padding-top:6px}
+.res.show{display:flex}
+.verdict{font-weight:700;font-size:15px;padding:6px 14px;border-radius:8px;align-self:flex-start}
+.verdict.ok{background:#e3f3e9;color:#1e6b3f}.verdict.no{background:#fbe6e3;color:#9a2f24}
+.box{background:#efe8fb;border-radius:18px;padding:22px}
+.box .claim{font-size:15px;color:#6a5a96;margin-bottom:10px}
+.box .exp{font-size:19px;line-height:1.5;color:#2a1c52;font-weight:500}
+.lnk{color:#6b4bb5;font-size:15px;text-decoration:none;font-weight:500}
+.next{padding:15px;border-radius:12px;border:0;background:#6b4bb5;color:#fff;font:700 17px Heebo;cursor:pointer}
+.end{display:none;width:100%;text-align:center;padding-top:30px}
+.end.show{display:block}
+.end .sc{font-family:'Amatic SC';font-size:110px;color:#3b2670;line-height:1}
+.end p{color:#5a4690;margin:8px 0 26px;font-size:17px}
+.end .next{width:100%;margin-top:10px}
+.end .alt{background:#fff;color:#3b2670;border:1px solid #d9cbf2}
+</style></head><body>
+<header><h1>אמת או שקר?</h1><a href="#" id="cls">סגור</a></header>
+<div class="prog" id="prog"></div>
+<div class="stage">
+ <div id="play" style="width:100%;display:flex;flex-direction:column;align-items:center">
+  <div class="hint"><span>אמת →</span><span>← שקר</span></div>
+  <div class="deck" id="deck"></div>
+  <div class="btns" id="btns"><button class="t" data-a="1">אמת</button><button class="m" data-a="0">שקר</button></div>
+  <div class="res" id="res"><span class="verdict" id="vd"></span><div class="box"><div class="claim" id="cl"></div><div class="exp" id="ex"></div></div><a class="lnk" id="lk" href="#">לכרטיס באתר ←</a><button class="next" id="nx">הבא</button></div>
+ </div>
+ <div class="end" id="end"><div class="sc" id="sc"></div><p>תשובות נכונות</p><button class="next" id="again">עוד פעם</button><button class="next alt" id="toSite">לכל הכרטיסים באתר</button></div>
+</div>
+<script>
+const Q=[
+{c:'משרת קבע בודד בשנה השנייה בקבע מקבל 100% מתקרת שכר הדירה, בלי קריטריון מרחק.',a:1,e:'אמת. בשנה השנייה: 100% מהתקרה, בלי קריטריון מרחק. מהשנה השלישית נדרש מרחק עד 25 ק״מ מהיחידה.',k:'משרת קבע בודד: שכר דירה'},
+{c:'שמירת הריון מנוכה ממכסת ימי המחלה.',a:0,e:'שקר. ההיעדרות בשכר, בלי ניכוי ממכסת ימי המחלה, ונחשבת שירות תקין.',k:'שמירת הריון'},
+{c:'תקופת לידה והורות היא 26 שבועות.',a:1,e:'אמת. אפשר עד 7 מהם לפני הלידה. חליף דמי לידה ב-15 השבועות הראשונים.',k:'תקופת לידה והורות'},
+{c:'משרת קבע בודד זכאי לחופשה של עד 30 ימים לביקור הורים בחו״ל.',a:0,e:'שקר. החופשה לביקור הורים בחו״ל היא עד 14 ימים.',k:'משרת קבע בודד: חופשה לביקור הורים בחו״ל'},
+{c:'חיילת בהריון משוחררת ממטווחים ומפעילות גופנית מאומצת.',a:1,e:'אמת. וגם משחרור מחומרים מסוכנים. משבוע 20: עבודה משרדית בלבד.',k:'הריון: הקלות בשירות'},
+{c:'ליווי כלכלי למשרת קבע בודד מותנה בהוכחת מצוקה כלכלית.',a:0,e:'שקר. הליווי הפיננסי ללא הוכחת מצוקה כלכלית, בהגשה דרך צ360.',k:'משרת קבע בודד: ליווי כלכלי'},
+{c:'חייל קבע זכאי ל-7 ימים בשנה לבדיקות והריון או לידה של בת זוגו.',a:1,e:'אמת. על חשבון ימי המחלה.',k:'לידה של בת זוג (חייל קבע)'},
+{c:'לימודים: חופשה מיוחדת לפסיכומטרי ולהשלמת בגרויות ניתנת רק מתוך החופשה השנתית.',a:0,e:'שקר. זו חופשה מיוחדת, מעבר לחופשה השנתית.',k:'חופשה מיוחדת לימודים'}
+];
+let i=0,score=0,locked=false;
+const $=id=>document.getElementById(id);
+const prog=$('prog');Q.forEach(()=>prog.appendChild(document.createElement('i')));
+function draw(){
+ [...prog.children].forEach((x,j)=>x.classList.toggle('on',j<=i));
+ const deck=$('deck');deck.style.display='block';document.querySelector('.hint').style.display='flex';deck.innerHTML='';
+ if(i+1<Q.length){const b=document.createElement('div');b.className='card back1';deck.appendChild(b)}
+ const c=document.createElement('div');c.className='card top';
+ c.innerHTML='<div class="stamp t">אמת</div><div class="stamp m">שקר</div><div class="n">'+(i+1)+' מתוך '+Q.length+'</div><p>'+Q[i].c+'</p>';
+ deck.appendChild(c);attach(c);
+ $('res').classList.remove('show');$('btns').style.display='flex';locked=false;
+}
+function attach(c){let x0=null,dx=0;
+ c.onpointerdown=e=>{if(locked)return;x0=e.clientX;c.setPointerCapture(e.pointerId);c.style.transition='none'};
+ c.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;c.style.transform='translateX('+dx+'px) rotate('+dx/18+'deg)';
+  c.querySelector('.stamp.t').style.opacity=Math.max(0,dx/80);c.querySelector('.stamp.m').style.opacity=Math.max(0,-dx/80)};
+ c.onpointerup=()=>{if(x0===null)return;x0=null;c.style.transition='';if(dx>90)answer(1);else if(dx<-90)answer(0);else{c.style.transform='';c.querySelectorAll('.stamp').forEach(s=>s.style.opacity=0)}dx=0}}
+function answer(a){if(locked)return;locked=true;const q=Q[i],ok=a===q.a;if(ok)score++;
+ const c=document.querySelector('.card.top');c.style.transform='translateX('+(a?'':'-')+'130%) rotate('+(a?12:-12)+'deg)';c.style.opacity=0;
+ setTimeout(()=>{$('deck').style.display='none';document.querySelector('.hint').style.display='none';$('btns').style.display='none';
+  const v=$('vd');v.textContent=ok?'צדקת':'לא בדיוק';v.className='verdict '+(ok?'ok':'no');
+  $('cl').textContent=q.c;$('ex').textContent=q.e;$('lk').textContent='לכרטיס "'+q.k+'" ←';$('lk').onclick=e=>{e.preventDefault();parent.postMessage({gameCard:q.k},'*')};
+  $('res').classList.add('show');$('nx').textContent=i+1<Q.length?'הבא':'לתוצאה'},230)}
+document.querySelectorAll('#btns button').forEach(b=>b.onclick=()=>answer(+b.dataset.a));
+$('nx').onclick=()=>{i++;if(i>=Q.length){$('play').style.display='none';$('end').classList.add('show');$('sc').textContent=score+'/'+Q.length;[...prog.children].forEach(x=>x.classList.add('on'))}else draw()};
+$('again').onclick=()=>{i=0;score=0;$('play').style.display='flex';$('end').classList.remove('show');draw()};
+$('cls').onclick=e=>{e.preventDefault();parent.postMessage({gameClose:1},'*')};$('toSite').onclick=()=>parent.postMessage({gameClose:1},'*');
+draw();
+const s=location.hash.slice(1);
+if(s==='drag'){const c=document.querySelector('.card.top');c.style.transition='none';c.style.transform='translateX(-70px) rotate(-4deg)';c.querySelector('.stamp.m').style.opacity=.9}
+if(s==='res'){locked=false;answer(0);setTimeout(()=>{},300)}
+if(s==='res2'){i=3;draw();locked=false;answer(1)}
+if(s==='end'){i=Q.length-1;score=6;draw();$('nx').onclick();}
+<\/script></body></html>
+</script>
+<script>
+(function(){const fr=document.createElement('iframe');fr.id='gamefr';document.body.appendChild(fr);let loaded=false;
+document.getElementById('playbtn').onclick=()=>{if(!loaded){fr.srcdoc=document.getElementById('gamesrc').textContent.replace(/<\\\/script>/g,'</'+'script>');loaded=true}fr.style.display='block';document.body.style.overflow='hidden'};
+function close(){fr.style.display='none';document.body.style.overflow=''}
+window.addEventListener('message',e=>{const d=e.data||{};if(d.gameClose){close();return}
+ if(d.gameCard){close();activeCat=null;document.getElementById('search').value='';document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));render();
+  const el=[...document.querySelectorAll('.card')].find(c=>c.querySelector('h3')&&c.querySelector('h3').textContent===d.gameCard);
+  if(el){el.scrollIntoView({block:'center'});setTimeout(()=>el.click(),350)}}});
+})();
 </script>
 </body>
 </html>
