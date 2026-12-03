@@ -205,15 +205,13 @@ header a{color:#6b4bb5;font-size:14px;text-decoration:none}
 .stage{flex:1;position:relative;padding:22px 20px 8px;display:flex;flex-direction:column;align-items:center}
 .hint{width:100%;text-align:center;font-size:16px;font-weight:700;color:#3b2670;margin-bottom:14px}
 .hint small{display:block;font-weight:500;font-size:14px;color:#6a5a96;margin-top:2px}
-.sw{display:flex;justify-content:space-between;width:100%;margin-top:26px;font-weight:700;font-size:20px}
-.sw span{display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:#fff;border:1px solid #d9cbf2}
-.sw .t{color:#1e6b3f;border-inline-start:5px solid #1e8449}.sw .m{color:#9a2f24;border-inline-end:5px solid #b03a2e}
-.sw .t b{animation:nudgeR 1.2s ease-in-out infinite}.sw .m b{animation:nudgeL 1.2s ease-in-out infinite}
-@keyframes nudgeR{50%{transform:translateX(7px)}}@keyframes nudgeL{50%{transform:translateX(-7px)}}
+.edge{position:absolute;top:50%;margin-top:-26px;text-align:center;font-size:40px;line-height:1;opacity:.5;animation:pul 1.3s ease-in-out infinite;pointer-events:none}.edge small{display:block;font-size:13px;font-weight:700;margin-top:2px}
+.edge.r{right:7px;color:#1e8449}.edge.l{left:7px;color:#b03a2e}
+@keyframes pul{50%{opacity:.15}}
 @keyframes wig{0%,100%{transform:none}25%{transform:translateX(34px) rotate(2deg)}75%{transform:translateX(-34px) rotate(-2deg)}}
 .card.top.wig{animation:wig 1.4s ease-in-out .5s 2}
 .deck{position:relative;width:100%;height:290px}
-.card{position:absolute;inset:0;background:#efe8fb;border-radius:22px;padding:28px 24px;display:flex;flex-direction:column;justify-content:center;touch-action:pan-y;user-select:none;transition:transform .25s}
+.card{position:absolute;inset:0;background:#efe8fb;border-radius:22px;padding:28px 38px;display:flex;flex-direction:column;justify-content:center;touch-action:pan-y;user-select:none;transition:transform .25s}
 .card.back1{transform:scale(.95) translateY(14px);background:#e4d9f7;z-index:0}
 .card.top{z-index:2;cursor:grab}
 .card .n{font-size:13px;color:#6a5a96;margin-bottom:14px}
@@ -242,7 +240,6 @@ header a{color:#6b4bb5;font-size:14px;text-decoration:none}
  <div id="play" style="width:100%;display:flex;flex-direction:column;align-items:center">
   <div class="hint">החלק את הכרטיס לצד<small>ימינה = אמת &nbsp;|&nbsp; שמאלה = שקר</small></div>
   <div class="deck" id="deck"></div>
-  <div class="sw" id="sw"><span class="t"><b>→</b> אמת</span><span class="m">שקר <b>←</b></span></div>
   <div class="res" id="res"><span class="verdict" id="vd"></span><div class="box"><div class="claim" id="cl"></div><div class="exp" id="ex"></div></div><a class="lnk" id="lk" href="#">לכרטיס באתר ←</a><button class="next" id="nx">הבא</button></div>
  </div>
  <div class="end" id="end"><div class="sc" id="sc"></div><p>תשובות נכונות</p><button class="next" id="again">עוד פעם</button><button class="next alt" id="toSite">לכל הכרטיסים באתר</button></div>
@@ -266,18 +263,18 @@ function draw(){
  const deck=$('deck');deck.style.display='block';document.querySelector('.hint').style.display='block';deck.innerHTML='';
  if(i+1<Q.length){const b=document.createElement('div');b.className='card back1';deck.appendChild(b)}
  const c=document.createElement('div');c.className='card top';
- c.innerHTML='<div class="stamp t">אמת</div><div class="stamp m">שקר</div><div class="n">'+(i+1)+' מתוך '+Q.length+'</div><p>'+Q[i].c+'</p>';
+ c.innerHTML='<div class="edge r">›<small>אמת</small></div><div class="edge l">‹<small>שקר</small></div><div class="stamp t">אמת</div><div class="stamp m">שקר</div><div class="n">'+(i+1)+' מתוך '+Q.length+'</div><p>'+Q[i].c+'</p>';
  deck.appendChild(c);attach(c);
- $('res').classList.remove('show');$('sw').style.display='flex';locked=false;if(i===0)c.classList.add('wig');
+ $('res').classList.remove('show');locked=false;if(i===0)c.classList.add('wig');
 }
 function attach(c){let x0=null,dx=0;
- c.onpointerdown=e=>{if(locked)return;x0=e.clientX;c.setPointerCapture(e.pointerId);c.style.transition='none';c.classList.remove('wig');c.style.animation='none'};
+ c.onpointerdown=e=>{if(locked)return;x0=e.clientX;c.setPointerCapture(e.pointerId);c.style.transition='none';c.classList.remove('wig');c.style.animation='none';c.querySelectorAll('.edge').forEach(e=>e.style.display='none')};
  c.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;c.style.transform='translateX('+dx+'px) rotate('+dx/18+'deg)';
-  c.querySelector('.stamp.t').style.opacity=Math.max(0,dx/80);c.querySelector('.stamp.m').style.opacity=Math.max(0,-dx/80)};
- c.onpointerup=()=>{if(x0===null)return;x0=null;c.style.transition='';if(dx>90)answer(1);else if(dx<-90)answer(0);else{c.style.transform='';c.querySelectorAll('.stamp').forEach(s=>s.style.opacity=0)}dx=0}}
+  c.style.boxShadow='0 0 0 3px '+(dx>0?'rgba(30,132,73,':'rgba(176,58,46,')+Math.min(1,Math.abs(dx)/110)+')';c.querySelector('.stamp.t').style.opacity=Math.max(0,dx/80);c.querySelector('.stamp.m').style.opacity=Math.max(0,-dx/80)};
+ c.onpointerup=()=>{if(x0===null)return;x0=null;c.style.transition='';if(dx>90)answer(1);else if(dx<-90)answer(0);else{c.style.transform='';c.style.boxShadow='';c.querySelectorAll('.edge').forEach(e=>e.style.display='');c.querySelectorAll('.stamp').forEach(s=>s.style.opacity=0)}dx=0}}
 function answer(a){if(locked)return;locked=true;const q=Q[i],ok=a===q.a;if(ok)score++;
  const c=document.querySelector('.card.top');c.style.animation='none';c.style.transform='translateX('+(a?'':'-')+'130%) rotate('+(a?12:-12)+'deg)';c.style.opacity=0;
- setTimeout(()=>{$('deck').style.display='none';document.querySelector('.hint').style.display='none';$('sw').style.display='none';
+ setTimeout(()=>{$('deck').style.display='none';document.querySelector('.hint').style.display='none';
   const v=$('vd');v.textContent=ok?'צדקת':'לא בדיוק';v.className='verdict '+(ok?'ok':'no');
   $('cl').textContent=q.c;$('ex').textContent=q.e;$('lk').textContent='לכרטיס "'+q.k+'" ←';$('lk').onclick=e=>{e.preventDefault();parent.postMessage({gameCard:q.k},'*')};
   $('res').classList.add('show');$('nx').textContent=i+1<Q.length?'הבא':'לתוצאה'},230)}
