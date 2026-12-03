@@ -259,10 +259,10 @@ const $=id=>document.getElementById(id);
 const prog=$('prog');Q.forEach(()=>prog.appendChild(document.createElement('i')));
 function draw(){
  [...prog.children].forEach((x,j)=>x.classList.toggle('on',j<=i));
- const deck=$('deck');deck.style.display='block';document.querySelector('.hint').style.display='block';deck.innerHTML='';
+ const deck=$('deck');deck.style.display='block';document.querySelector('.hint').style.display=i===0?'block':'none';deck.innerHTML='';
  if(i+1<Q.length){const b=document.createElement('div');b.className='card back1';deck.appendChild(b)}
  const c=document.createElement('div');c.className='card top';
- c.innerHTML='<div class="edge r"><svg viewBox="0 0 18 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3l10 10L4 23"/></svg><small>אמת</small></div><div class="edge l"><svg viewBox="0 0 18 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3L4 13l10 10"/></svg><small>שקר</small></div><div class="stamp t">אמת</div><div class="stamp m">שקר</div><div class="n">'+(i+1)+' מתוך '+Q.length+'</div><p>'+Q[i].c+'</p>';
+ c.innerHTML=''+(i===0?'<div class="edge r"><svg viewBox="0 0 18 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3l10 10L4 23"/></svg><small>אמת</small></div><div class="edge l"><svg viewBox="0 0 18 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3L4 13l10 10"/></svg><small>שקר</small></div>':'')+'<div class="stamp t">אמת</div><div class="stamp m">שקר</div><div class="n">'+(i+1)+' מתוך '+Q.length+'</div><p>'+Q[i].c+'</p>';
  deck.appendChild(c);attach(c);
  $('res').classList.remove('show');locked=false;if(i===0)c.classList.add('wig');
 }
