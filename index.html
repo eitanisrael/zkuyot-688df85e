@@ -263,7 +263,7 @@ const $=id=>document.getElementById(id);
 const prog=$('prog');Q.forEach(()=>prog.appendChild(document.createElement('i')));
 function draw(){
  [...prog.children].forEach((x,j)=>x.classList.toggle('on',j<=i));
- const deck=$('deck');deck.style.display='block';document.querySelector('.hint').style.display='flex';deck.innerHTML='';
+ const deck=$('deck');deck.style.display='block';document.querySelector('.hint').style.display='block';deck.innerHTML='';
  if(i+1<Q.length){const b=document.createElement('div');b.className='card back1';deck.appendChild(b)}
  const c=document.createElement('div');c.className='card top';
  c.innerHTML='<div class="stamp t">אמת</div><div class="stamp m">שקר</div><div class="n">'+(i+1)+' מתוך '+Q.length+'</div><p>'+Q[i].c+'</p>';
